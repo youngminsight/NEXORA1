@@ -30,7 +30,10 @@ jobs:
       - name: Download video from Google Drive
         env:
           DRIVE_LINK: ${{ inputs.drive_link }}
-        run: gdown --fuzzy "$DRIVE_LINK" -O input.mp4
+        run: |
+          ID=$(echo "$DRIVE_LINK" | sed -E 's#.*/d/([^/?]+).*#\1#; s#.*[?&]id=([^&]+).*#\1#')
+          echo "Drive file id: $ID"
+          gdown "$ID" -O input.mp4
 
       - name: Edit video
         run: python edit.py
