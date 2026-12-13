@@ -36,7 +36,9 @@ jobs:
           gdown "$ID" -O input.mp4
 
       - name: Edit video
-        run: python edit.py
+        run: |
+          ls -la
+          python "$(find . -iname 'edit.py' -not -path './.git/*' | head -n 1)"
 
       - name: Publish result
         env:
